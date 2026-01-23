@@ -11,7 +11,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: "My first Mobile App",
-
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
@@ -23,7 +23,7 @@ class MyApp extends StatelessWidget {
         ),
       ),
 
-      themeMode: ThemeMode.light,
+      themeMode: ThemeMode.dark,
 
       home: HomeScreen(),
     );
@@ -35,6 +35,18 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Text("Hello World");
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("My first App"),
+        centerTitle: true,
+        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+        actions: [
+          IconButton(onPressed: () {}, icon: Icon(Icons.search)),
+          IconButton(onPressed: () {}, icon: Icon(Icons.more_vert)),
+          SizedBox(width: 10),
+          Icon(Icons.account_circle, size: 28, color: Colors.grey),
+        ],
+      ),
+    );
   }
 }
