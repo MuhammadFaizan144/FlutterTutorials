@@ -33,6 +33,15 @@ class MyApp extends StatelessWidget {
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  Widget _myBox(Color color, double width) {
+    return Container(
+      width: width,
+      height: 40,
+      color: color,
+      margin: EdgeInsets.symmetric(vertical: 5),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -48,24 +57,24 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
 
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 80.0, vertical: 200.0),
-
+      body: Center(
         child: Container(
-          height: 100,
           width: 100,
+          height: 200,
           decoration: BoxDecoration(
-            color: Colors.red.shade100,
-            border: Border.all(color: Colors.red.shade700, width: 3),
-            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: Colors.teal, width: 4),
+            borderRadius: BorderRadius.circular(10),
+            color: Colors.teal.shade100,
           ),
 
-          padding: EdgeInsets.fromLTRB(10, 5, 10, 5),
-
-          child: Text(
-            'Hello, World hi!',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _myBox(Colors.red, 100),
+              _myBox(Colors.orange, 60),
+              _myBox(Colors.yellow, 100),
+            ],
           ),
         ),
       ),
