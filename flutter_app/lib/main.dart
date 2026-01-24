@@ -23,7 +23,7 @@ class MyApp extends StatelessWidget {
         ),
       ),
 
-      themeMode: ThemeMode.dark,
+      themeMode: ThemeMode.system,
 
       home: HomeScreen(),
     );
@@ -45,6 +45,37 @@ class HomeScreen extends StatelessWidget {
           IconButton(onPressed: () {}, icon: Icon(Icons.more_vert)),
           SizedBox(width: 10),
           Icon(Icons.account_circle, size: 28, color: Colors.grey),
+        ],
+      ),
+      body: Center(
+        child: Text(
+          'Hello,World',
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: Colors.blue,
+          ),
+        ),
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: 0,
+        onDestinationSelected: (int index) => {},
+        destinations: [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: "Home",
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.contact_page_outlined),
+            selectedIcon: Icon(Icons.contact_page),
+            label: "Contact",
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outlined),
+            selectedIcon: Icon(Icons.person),
+            label: "Profile",
+          ),
         ],
       ),
     );
