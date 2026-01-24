@@ -47,16 +47,29 @@ class HomeScreen extends StatelessWidget {
           Icon(Icons.account_circle, size: 28, color: Colors.grey),
         ],
       ),
-      body: Center(
-        child: Text(
-          'Hello,World',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: Colors.blue,
+
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 80.0, vertical: 200.0),
+
+        child: Container(
+          height: 100,
+          width: 100,
+          decoration: BoxDecoration(
+            color: Colors.red.shade100,
+            border: Border.all(color: Colors.red.shade700, width: 3),
+            borderRadius: BorderRadius.circular(8),
+          ),
+
+          padding: EdgeInsets.fromLTRB(10, 5, 10, 5),
+
+          child: Text(
+            'Hello, World hi!',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 20),
           ),
         ),
       ),
+
       bottomNavigationBar: NavigationBar(
         selectedIndex: 0,
         onDestinationSelected: (int index) => {},
