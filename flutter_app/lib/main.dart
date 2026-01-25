@@ -33,15 +33,6 @@ class MyApp extends StatelessWidget {
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  Widget _myBox(Color color, double width) {
-    return Container(
-      width: width,
-      height: 40,
-      color: color,
-      margin: EdgeInsets.symmetric(vertical: 5),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -58,24 +49,45 @@ class HomeScreen extends StatelessWidget {
       ),
 
       body: Center(
-        child: Container(
-          width: 268,
-          height: 200,
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.teal, width: 4),
-            borderRadius: BorderRadius.circular(10),
-            color: Colors.teal.shade100,
-          ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Container(
+              width: 150,
+              height: 150,
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.blue, width: 2),
+              ),
+              child: Image.asset(
+                "images/icon_flutter.png",
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, StackTrace) {
+                  return Center(child: Text('local image not found!'));
+                },
+              ),
+            ),
 
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(child: _myBox(Colors.red, 100)),
-              Expanded(child: _myBox(Colors.orange, 60)),
-              Expanded(child: _myBox(Colors.yellow, 100)),
-            ],
-          ),
+            Container(
+              width: 150,
+              height: 150,
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.blue, width: 2),
+              ),
+              child: Image.network(
+                "https://picsum.photos/200",
+                fit: BoxFit.cover,
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) {
+                    return child;
+                  }
+                  return Center(child: CircularProgressIndicator());
+                },
+                errorBuilder: (context, error, StackTrace) {
+                  return Center(child: Text('remote image not found!'));
+                },
+              ),
+            ),
+          ],
         ),
       ),
 
