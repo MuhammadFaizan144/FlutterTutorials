@@ -48,16 +48,17 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
 
-      body: ListView(
-        padding: EdgeInsets.all(16.0),
-        children: [
-          ListTile(title: Text("Account Settings")),
-          Divider(),
-          ListTile(title: Text("Privacy Settings")),
-          Divider(),
-          ListTile(title: Text("About App")),
-          Divider(),
-        ],
+      body: ListView.builder(
+        itemCount: 30,
+        itemBuilder: (BuildContext context, int index) {
+          return ListTile(
+            leading: Icon(Icons.list_alt),
+            title: Text("ListView item $index"),
+            subtitle: Text("Only visible item are built"),
+            trailing: Icon(Icons.arrow_forward_ios, size: 16),
+            onTap: () {},
+          );
+        },
       ),
 
       bottomNavigationBar: NavigationBar(
