@@ -48,47 +48,16 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
 
-      body: Center(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            Container(
-              width: 150,
-              height: 150,
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.blue, width: 2),
-              ),
-              child: Image.asset(
-                "images/icon_flutter.png",
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, StackTrace) {
-                  return Center(child: Text('local image not found!'));
-                },
-              ),
-            ),
-
-            Container(
-              width: 150,
-              height: 150,
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.blue, width: 2),
-              ),
-              child: Image.network(
-                "https://picsum.photos/200",
-                fit: BoxFit.cover,
-                loadingBuilder: (context, child, loadingProgress) {
-                  if (loadingProgress == null) {
-                    return child;
-                  }
-                  return Center(child: CircularProgressIndicator());
-                },
-                errorBuilder: (context, error, StackTrace) {
-                  return Center(child: Text('remote image not found!'));
-                },
-              ),
-            ),
-          ],
-        ),
+      body: ListView(
+        padding: EdgeInsets.all(16.0),
+        children: [
+          ListTile(title: Text("Account Settings")),
+          Divider(),
+          ListTile(title: Text("Privacy Settings")),
+          Divider(),
+          ListTile(title: Text("About App")),
+          Divider(),
+        ],
       ),
 
       bottomNavigationBar: NavigationBar(
