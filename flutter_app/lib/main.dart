@@ -59,7 +59,7 @@ class HomeScreen extends StatelessWidget {
 
       body: Center(
         child: Container(
-          width: 100,
+          width: 268,
           height: 200,
           decoration: BoxDecoration(
             border: Border.all(color: Colors.teal, width: 4),
@@ -67,13 +67,13 @@ class HomeScreen extends StatelessWidget {
             color: Colors.teal.shade100,
           ),
 
-          child: Column(
+          child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              _myBox(Colors.red, 100),
-              _myBox(Colors.orange, 60),
-              _myBox(Colors.yellow, 100),
+              Expanded(child: _myBox(Colors.red, 100)),
+              Expanded(child: _myBox(Colors.orange, 60)),
+              Expanded(child: _myBox(Colors.yellow, 100)),
             ],
           ),
         ),
