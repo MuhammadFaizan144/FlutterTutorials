@@ -48,17 +48,31 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
 
-      body: ListView.builder(
-        itemCount: 30,
-        itemBuilder: (BuildContext context, int index) {
-          return ListTile(
-            leading: Icon(Icons.list_alt),
-            title: Text("ListView item $index"),
-            subtitle: Text("Only visible item are built"),
-            trailing: Icon(Icons.arrow_forward_ios, size: 16),
-            onTap: () {},
-          );
-        },
+      body: SingleChildScrollView(
+        scrollDirection: Axis.vertical,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Singlechild',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            Divider(),
+            Container(
+              height: 1000,
+              color: Colors.yellow.shade100,
+              child: Text(
+                'This whole block is 1000 pixel tall',
+                textAlign: TextAlign.center,
+              ),
+            ),
+            SizedBox(height: 50),
+            Text(
+              'End of scroll content',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
       ),
 
       bottomNavigationBar: NavigationBar(
